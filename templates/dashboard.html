@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-5 mt-4">
+    <h1 class="fw-bold" style="font-size: 2.5rem; letter-spacing: -1px;">社团仪表盘</h1>
+    <p class="text-muted mb-0">{{ session.name }}，欢迎回来</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <a href="{{ url_for('inventory') }}" class="text-decoration-none">
+            <div class="apple-card p-5 text-center h-100 d-flex flex-column justify-content-center">
+                <h5 class="text-muted mb-2" style="font-weight: 500;">库存档案总量</h5>
+                <h1 style="font-size: 4rem; font-weight: 700; color: var(--apple-text);">{{ total_items }} <span style="font-size: 1.5rem; color: #86868b;">件</span></h1>
+                <span class="text-muted mt-1 mb-2" style="font-size: 0.9rem;">共包含 {{ total_types }} 种不同物料</span>
+                <span class="text-primary mt-2">点击浏览明细 &rarr;</span>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6">
+        <a href="{{ url_for('logs') }}" class="text-decoration-none">
+            <div class="apple-card p-5 text-center h-100 d-flex flex-column justify-content-center">
+                <h5 class="text-muted mb-3" style="font-weight: 500;">
+                    {% if session.is_admin %}全社团领用/借用流水{% else %}我的借用与消耗记录{% endif %}
+                </h5>
+                <h1 style="font-size: 4rem; font-weight: 700; color: var(--apple-text);">{{ total_logs }}</h1>
+                <span class="text-primary mt-2">点击查看记录或归还 &rarr;</span>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="row g-4 mt-2">
+    <div class="col-12">
+        <a href="{{ url_for('competitions') }}" class="text-decoration-none">
+            <div class="apple-card p-4 text-center">
+                <h4 class="fw-bold mb-0" style="color: var(--apple-text);">🏆 社团竞赛档案库</h4>
+            </div>
+        </a>
+    </div>
+</div>
+{% endblock %}

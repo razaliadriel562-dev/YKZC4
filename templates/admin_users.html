@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="{{ url_for('profile') }}" class="text-decoration-none text-muted mb-3 d-inline-block fw-bold" style="font-size: 0.9rem;">⟨ 返回个人中心</a>
+<h2 class="fw-bold mb-4">👑 社团成员一览</h2>
+<div class="apple-card p-0 overflow-hidden">
+    <table class="table table-hover mb-0" style="vertical-align: middle;">
+        <thead class="bg-light text-muted" style="font-size: 0.85rem; text-transform: uppercase;">
+            <tr>
+                <th class="ps-4">成员信息</th>
+                <th>手机号</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td class="ps-4 py-3">
+                    <div class="fw-bold text-dark">{{ u.name }} {% if u.is_admin %}<span class="badge bg-dark ms-2">管理员</span>{% endif %}</div>
+                    <small class="text-muted">{{ u.major }} | {{ u.student_id }}</small>
+                </td>
+                <td>{{ u.phone }}</td>
+                <td>
+                    <form action="{{ url_for('reset_password', user_id=u.id) }}" method="POST" onsubmit="return confirm('确定要将该用户的密码重置为学号吗？');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger" style="border-radius: 99px;">重置密码</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
